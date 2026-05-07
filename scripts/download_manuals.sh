@@ -17,23 +17,7 @@ function main() {
     rebuild_man_db
 }
 
-function use_old_releases() {
-    sed -i 's/archive/old-releases/g' /etc/apt/sources.list
-}
-
-function for_lsb_codename() {
-    local lsb_codename="$1"; shift
-
-    echo "LSB_RELEASE: $(lsb_release -sc), LSB_CODENAME: $lsb_codename"
-
-    if [[ $(lsb_release -sc) == $lsb_codename ]]; then
-        "$@"
-    fi
-}
-
 function init() {
-    for_lsb_codename precise use_old_releases
-
     echo "Installing necessary utilities..."
     apt-get update
     apt-get install -y --no-install-recommends binutils xz-utils apt-file
