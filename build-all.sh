@@ -2,7 +2,7 @@
 
 set -xeuo pipefail
 
-VERSIONS='xenial bionic focal'
+VERSIONS='jammy noble'
 LATEST_VERSION=$(awk '{print $NF}' <<< "$VERSIONS")
 
 PUSH=false
